@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burger Blast | برمجة حسناء</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #ff4757;
+            --yellow: #ffa502;
+            --dark-brown: #2f3542;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+
+        body, html {
+            height: 100%;
+            overflow: hidden; /* بيمنع السكرول عشان يفضلوا 5 صفحات فوق بعض */
+        }
+
+        /* تنسيق السلايدات */
+        .slide {
+            height: 100vh;
+            width: 100%;
+            display: none;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            animation: bounceIn 0.9s ease-out; /* حركة دخول قوية للبرجر */
+        }
+
+        .slide.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.8); }
+            60% { opacity: 0.8; transform: scale(1.05); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* طبقة حماية داكنة فوق الصور عشان الكلام يظهر */
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(47, 53, 66, 0.4)); /* طبقة داكنة تليق بالمطاعم */
+        }
+
+        .content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+            padding: 30px;
+            max-width: 850px;
+        }
+
+        h1 { font-size: 4rem; margin-bottom: 20px; color: var(--yellow); text-shadow: 3px 3px 15px rgba(0,0,0,0.7); }
+        p { font-size: 1.6rem; margin-bottom: 40px; font-weight: 300; }
+
+        .btn-next {
+            background: var(--red);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.4rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.5);
+        }
+
+        .btn-next:hover {
+            transform: translateY(-5px);
+            background: var(--yellow);
+            color: var(--dark-brown);
+        }
+
+        /* مؤشر النقط (5 نقط) */
+        .dots-container {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 20;
+        }
+
+        .dot {
+            width: 12px; height: 12px;
+            background: rgba(255,255,255,0.4);
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .dot.active {
+            background: var(--yellow); /* لون النقطة الصفراء */
+            width: 35px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="slide1" class="slide active" style="background-image: url('https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1500');">
+        <div class="overlay"></div>
+        <div class="content">
+            <h1>برجر على أصوله</h1>
+            <p>اكتشف عالم النكهات الغنية مع ألذ برجر مشوي على اللهب.</p>
+            <button class="btn-next" onclick="goTo(2)">تصفح المنيو 🍔</button>
+        </div>
+    </div>
+
+    <div id="slide2" class="slide" style="background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1500');">
+        <div class="overlay"></div>
+        <div class="content">
+            <h1>منيو يفتح النفس</h1>
+            <p>تشكيلة واسعة من البرجر الكلاسيك، تشيز برجر، وبرجر الدجاج المقرمش.</p>
+            <button class="btn-next" onclick="goTo(3)">لحم طازج يومياً 🥩</button>
+        </div>
+    </div>
+
+    <div id="slide3" class="slide" style="background-image: url('https://images.unsplash.com/photo-1553979459-d2229ba7433b?q=80&w=1500');">
+        <div class="overlay"></div>
+        <div class="content">
+            <h1>جودة لا تضاهى</h1>
+            <p>نستخدم أجود أنواع اللحوم الطازجة 100% والخضروات الفريش.</p>
+            <button class="btn-next" onclick="goTo(4)">توصيل سريع 🚀</button>
+        </div>
+    </div>
+
+    <div id="slide4" class="slide" style="background-image: url('https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?q=80&w=1500');">
+        <div class="overlay"></div>
+        <div class="content">
+            <h1>وصل لحد بابك</h1>
+            <p>فريق توصيل مجهز لضمان وصول طلبك ساخناً وفي أسرع وقت ممكن.</p>
+            <button class="btn-next" onclick="goTo(5)">اطلب الآن 📞</button>
+        </div>
+    </div>
+
+    <div id="slide5" class="slide" style="background-image: url('https://images.unsplash.com/photo-1571091718767-18b5b1457add?q=80&w=1500');">
+        <div class="overlay"></div>
+        <div class="content">
+            <h1>اطلب برجر السعادة</h1>
+            <p>📍 العنوان: القاهرة، شارع البرجر <br> 📞 رقم الطلبات: 01xxxxxxxxx</p>
+            <button class="btn-next" onclick="goTo(1)">ابدأ من جديد</button>
+            <br><br>
+            <p style="font-size: 1rem; border-top: 1px solid rgba(255,255,255,0.4); padding-top: 10px;">
+                تصميم وبرمجة: **حسناء** | مبرمجة واجهات مواقع
+            </p>
+        </div>
+    </div>
+
+    <div class="dots-container">
+        <div id="dot1" class="dot active"></div>
+        <div id="dot2" class="dot"></div>
+        <div id="dot3" class="dot"></div>
+        <div id="dot4" class="dot"></div>
+        <div id="dot5" class="dot"></div>
+    </div>
+
+    <script>
+        function goTo(index) {
+            // إخفاء كل السلايدات
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(s => s.classList.remove('active'));
+
+            // إظهار السلايد المطلوب
+            document.getElementById('slide' + index).classList.add('active');
+
+            // تحديث النقط
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach(d => d.classList.remove('active'));
+            document.getElementById('dot' + index).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
+
